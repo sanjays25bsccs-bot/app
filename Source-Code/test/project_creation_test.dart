@@ -76,5 +76,10 @@ void main() {
     expect(find.text('Pollinator garden'), findsOneWidget);
     expect(find.text('Alex Rivera'), findsOneWidget);
     expect(find.text('Jordan Lee'), findsOneWidget);
+
+    await tester.tap(find.text('Manage tasks (0)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Project tasks'), findsOneWidget);
+    expect(find.text('No tasks yet'), findsOneWidget);
   });
 }

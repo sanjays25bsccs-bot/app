@@ -9,6 +9,7 @@ import '../models/student.dart';
 import '../models/team.dart';
 import '../services/project_store.dart';
 import '../widgets/create_project_dialog.dart';
+import 'project_task_board_screen.dart';
 
 class ProjectsScreen extends StatefulWidget {
   const ProjectsScreen({
@@ -74,6 +75,20 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not create project: $error')),
       );
+    }
+  }
+
+  Future<void> _openTasks(ProjectWorkspaceEntry entry) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (context) => ProjectTaskBoardScreen(
+          entry: entry,
+          store: widget.store,
+        ),
+      ),
+    );
+    if (mounted) {
+      await _reloadProjects();
     }
   }
 
@@ -213,7 +228,10 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                 ),
                 const SizedBox(height: 20),
                 for (final entry in projects) ...[
-                  _ProjectCard(entry: entry),
+                  _ProjectCard(
+                    entry: entry,
+                    onManageTasks: () => _openTasks(entry),
+                  ),
                   const SizedBox(height: 12),
                 ],
               ],
@@ -301,9 +319,13 @@ class _OverviewCard extends StatelessWidget {
 }
 
 class _ProjectCard extends StatelessWidget {
-  const _ProjectCard({required this.entry});
+  const _ProjectCard({
+    required this.entry,
+    required this.onManageTasks,
+  });
 
   final ProjectWorkspaceEntry entry;
+  final VoidCallback onManageTasks;
 
   @override
   Widget build(BuildContext context) {
@@ -360,6 +382,13 @@ class _ProjectCard extends StatelessWidget {
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: ValueKey('manage-tasks-${entry.project.id}'),
+                onPressed: onManageTasks,
+                icon: const Icon(Icons.checklist_outlined),
+                label: Text('Manage tasks (${entry.tasks.length})'),
               ),
             ],
             const SizedBox(height: 18),

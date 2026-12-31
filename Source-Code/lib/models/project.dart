@@ -24,6 +24,18 @@ class Project {
   final DateTime createdAt;
   final DateTime? dueAt;
 
+  Project copyWith({Progress? progress}) => Project(
+        id: id,
+        teamId: teamId,
+        title: title,
+        description: description,
+        courseName: courseName,
+        status: status,
+        progress: progress ?? this.progress,
+        createdAt: createdAt,
+        dueAt: dueAt,
+      );
+
   Map<String, Object?> toMap() => {
         'id': id,
         'teamId': teamId,

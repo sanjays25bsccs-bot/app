@@ -2,7 +2,10 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/model_enums.dart';
+import '../models/progress.dart';
 import '../models/project_workspace_entry.dart';
+import '../models/task.dart';
 
 class ProjectStoreException implements Exception {
   const ProjectStoreException(this.message);
@@ -47,9 +50,61 @@ class ProjectStore {
     }
 
     final updatedProjects = [...projects, entry];
+    await _saveProjects(preferences, updatedProjects);
+  }
+
+  Future<ProjectWorkspaceEntry> saveTask({
+    required String projectId,
+    required Task task,
+  }) async {
+    if (task.projectId != projectId) {
+      throw const ProjectStoreException(
+        'The task must belong to the selected project.',
+      );
+    }
+
+    final preferences = await SharedPreferences.getInstance();
+    final projects = await loadProjects();
+    final projectIndex =
+        projects.indexWhere((entry) => entry.project.id == projectId);
+    if (projectIndex == -1) {
+      throw const ProjectStoreException('The selected project no longer exists.');
+    }
+
+    final projectEntry = projects[projectIndex];
+    final tasks = [...projectEntry.tasks];
+    final taskIndex = tasks.indexWhere((saved) => saved.id == task.id);
+    if (taskIndex == -1) {
+      tasks.add(task);
+    } else {
+      tasks[taskIndex] = task;
+    }
+
+    final completedCount =
+        tasks.where((saved) => saved.status == TaskStatus.completed).length;
+    final updatedEntry = projectEntry.copyWith(
+      project: projectEntry.project.copyWith(
+        progress: Progress(
+          completedItems: completedCount,
+          totalItems: tasks.length,
+          updatedAt: DateTime.now(),
+        ),
+      ),
+      tasks: tasks,
+    );
+    final updatedProjects = [...projects];
+    updatedProjects[projectIndex] = updatedEntry;
+    await _saveProjects(preferences, updatedProjects);
+    return updatedEntry;
+  }
+
+  Future<void> _saveProjects(
+    SharedPreferences preferences,
+    List<ProjectWorkspaceEntry> projects,
+  ) async {
     final saved = await preferences.setString(
       _storageKey,
-      jsonEncode(updatedProjects.map((project) => project.toMap()).toList()),
+      jsonEncode(projects.map((project) => project.toMap()).toList()),
     );
     if (!saved) {
       throw const ProjectStoreException(

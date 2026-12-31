@@ -3,6 +3,7 @@ import 'package:rainwater_calculator/models/deadline.dart';
 import 'package:rainwater_calculator/models/model_enums.dart';
 import 'package:rainwater_calculator/models/progress.dart';
 import 'package:rainwater_calculator/models/project.dart';
+import 'package:rainwater_calculator/models/project_workspace_entry.dart';
 import 'package:rainwater_calculator/models/student.dart';
 import 'package:rainwater_calculator/models/task.dart';
 import 'package:rainwater_calculator/models/team.dart';
@@ -58,6 +59,49 @@ void main() {
       );
 
       expect(Project.fromMap(project.toMap()).toMap(), project.toMap());
+    });
+
+    test('Project workspace entries without tasks load as an empty task list', () {
+      final project = Project(
+        id: 'project-1',
+        teamId: 'team-1',
+        title: 'Campus garden study',
+        description: 'Track garden growth.',
+        courseName: 'Environmental Science',
+        status: ProjectStatus.active,
+        progress: Progress(
+          completedItems: 0,
+          totalItems: 0,
+          updatedAt: createdAt,
+        ),
+        createdAt: createdAt,
+      );
+      final team = Team(
+        id: 'team-1',
+        name: 'Garden group',
+        description: '',
+        ownerStudentId: 'student-1',
+        createdAt: createdAt,
+      );
+      final entry = ProjectWorkspaceEntry(
+        project: project,
+        team: team,
+        members: [
+          Student(
+            id: 'student-1',
+            fullName: 'Sam Student',
+          ),
+        ],
+        deadline: Deadline(
+          id: 'deadline-1',
+          projectId: project.id,
+          title: project.title,
+          dueAt: createdAt,
+        ),
+      );
+      final oldMap = entry.toMap()..remove('tasks');
+
+      expect(ProjectWorkspaceEntry.fromMap(oldMap).tasks, isEmpty);
     });
 
     test('Task round-trips enums and optional assignee and dates', () {

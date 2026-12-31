@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rainwater_calculator/app.dart';
@@ -5,7 +6,7 @@ import 'package:rainwater_calculator/app.dart';
 void main() {
   testWidgets('App shell renders requested navigation destinations', (tester) async {
     await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
+    expect(find.text('Your dashboard'), findsOneWidget);
     expect(find.text('Dashboard'), findsOneWidget);
     expect(find.text('Projects'), findsOneWidget);
     expect(find.text('Team'), findsOneWidget);
@@ -34,6 +35,36 @@ void main() {
 
     await tester.tap(find.text('Dashboard'));
     await tester.pumpAndSettle();
-    expect(find.text('RainWater'), findsOneWidget);
+    expect(find.text('Your dashboard'), findsOneWidget);
+  });
+
+  testWidgets('Dashboard summarizes student work and upcoming activity', (tester) async {
+    await tester.pumpWidget(const RainWaterApp());
+
+    expect(find.text('Student work summary'), findsOneWidget);
+    expect(find.text('Active projects'), findsOneWidget);
+    expect(find.text('Campus garden study'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Upcoming deadlines'),
+      300,
+      scrollable: find.byType(Scrollable),
+    );
+    expect(find.text('Upcoming deadlines'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Recent tasks'),
+      300,
+      scrollable: find.byType(Scrollable),
+    );
+    expect(find.text('Recent tasks'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Collect soil samples'),
+      300,
+      scrollable: find.byType(Scrollable),
+    );
+    expect(find.text('Submit field observations'), findsOneWidget);
+    expect(find.text('Collect soil samples'), findsOneWidget);
   });
 }

@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:rainwater_calculator/app.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('App shell renders requested navigation destinations', (tester) async {
     await tester.pumpWidget(const RainWaterApp());
     expect(find.text('Your dashboard'), findsOneWidget);

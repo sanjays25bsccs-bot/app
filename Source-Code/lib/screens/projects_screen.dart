@@ -152,7 +152,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Projects',
+                      'Project board',
                       style: theme.textTheme.headlineMedium,
                     ),
                   ),
@@ -173,7 +173,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Plan your work and bring your team together.',
+                'Every flower project, team, and deadline in one place.',
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -321,8 +321,26 @@ class _ProjectCard extends StatelessWidget {
           children: [
             Row(
               children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: colors.primaryContainer,
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Icon(
+                    Icons.local_florist_outlined,
+                    color: colors.primary,
+                  ),
+                ),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(entry.project.title, style: theme.textTheme.titleLarge),
+                  child: Text(
+                    entry.project.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleLarge,
+                  ),
                 ),
                 Chip(
                   avatar: Icon(
@@ -336,7 +354,7 @@ class _ProjectCard extends StatelessWidget {
               ],
             ),
             if (entry.project.description.isNotEmpty) ...[
-              const SizedBox(height: 6),
+              const SizedBox(height: 12),
               Text(
                 entry.project.description,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -344,35 +362,79 @@ class _ProjectCard extends StatelessWidget {
                 ),
               ),
             ],
-            const SizedBox(height: 14),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.groups_outlined, size: 18, color: colors.secondary),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    entry.members.map((member) => member.fullName).join(', '),
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ),
-              ],
+            const SizedBox(height: 18),
+            Text(
+              'Team members',
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 8),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
               children: [
-                Icon(Icons.event_outlined, size: 18, color: colors.secondary),
-                const SizedBox(width: 8),
-                Text(
-                  'Due $formattedDueDate',
-                  style: theme.textTheme.bodyMedium,
-                ),
+                for (final member in entry.members)
+                  Chip(
+                    avatar: CircleAvatar(
+                      backgroundColor: colors.primaryContainer,
+                      child: Text(
+                        _initials(member.fullName),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    label: Text(member.fullName),
+                    visualDensity: VisualDensity.compact,
+                  ),
               ],
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.event_outlined, size: 20, color: colors.secondary),
+                  const SizedBox(width: 10),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Deadline',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        formattedDueDate,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  String _initials(String fullName) {
+    final parts = fullName.trim().split(RegExp(r'\s+'));
+    return parts
+        .take(2)
+        .map((part) => part.isEmpty ? '' : part[0].toUpperCase())
+        .join();
   }
 }
 

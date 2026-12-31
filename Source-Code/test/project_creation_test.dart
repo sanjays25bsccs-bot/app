@@ -49,8 +49,10 @@ void main() {
 
     expect(find.text('Pollinator garden'), findsOneWidget);
     expect(find.text('Plan and plant a small pollinator garden.'), findsOneWidget);
-    expect(find.text('Alex Rivera, Jordan Lee'), findsOneWidget);
-    expect(find.textContaining('Due '), findsOneWidget);
+    expect(find.text('Team members'), findsOneWidget);
+    expect(find.text('Alex Rivera'), findsOneWidget);
+    expect(find.text('Jordan Lee'), findsOneWidget);
+    expect(find.text('Deadline'), findsOneWidget);
 
     final savedProjects = await store.loadProjects();
     expect(savedProjects, hasLength(1));
@@ -72,6 +74,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Pollinator garden'), findsOneWidget);
-    expect(find.text('Alex Rivera, Jordan Lee'), findsOneWidget);
+    expect(find.text('Alex Rivera'), findsOneWidget);
+    expect(find.text('Jordan Lee'), findsOneWidget);
   });
 }

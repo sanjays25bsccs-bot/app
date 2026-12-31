@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ed310d2] - 2026-12-31 15:20:45 IST
+
+- **Progression**: `9a3597a` --> `38d5c09` --> `ed310d2`
+- **Old Commit Hash**: `9a3597a`
+- **New Commit Hash**: `ed310d2`
+- **Timestamp (IST)**: `2026-12-31 15:20:45 IST`
+- **Commit Message**: `feat(dashboard): add student work overview`
+
+### Progression Summary
+Replaced the rainwater landing screen with a student workspace dashboard.
+Added a student work summary, active project progress cards, upcoming deadlines, and recent tasks.
+Kept calculator access in the dashboard and added widget coverage for its summary sections.
+
+### Keylogger Report
+The newest log is 2026-12-31__15-03-26.log in setup/keylogger/Windows/logs/ (1,781 bytes).
+Only its filename and size were checked; its contents were not read.
+No comparison between the log contents and this dashboard change is claimed.
+Unrelated keylogger changes remain outside this commit.
+
+---
+
 ## [9a3597a] - 2026-12-31 15:14:00 IST
 
 - **Progression**: `19d9067` --> `c3fa07c` --> `9a3597a`

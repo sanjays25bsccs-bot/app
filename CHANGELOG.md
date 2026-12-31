@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8f43733] - 2026-12-31 15:26:33 IST
+
+- **Progression**: `ed310d2` --> `1264f4f` --> `8f43733`
+- **Old Commit Hash**: `ed310d2`
+- **New Commit Hash**: `8f43733`
+- **Timestamp (IST)**: `2026-12-31 15:26:33 IST`
+- **Commit Message**: `feat(models): create project data modles`
+
+### Progression Summary
+Added student, team, project, task, deadline, and progress model types for the student workspace.
+Added map serialization and enum values to support typed offline storage integration.
+Validated progress counts and added round-trip and edge-case model tests.
+
+### Keylogger Report
+The newest log is 2026-12-31__15-03-26.log in setup/keylogger/Windows/logs/ (2,964 bytes).
+Only its filename and size were checked; its contents were not read.
+No comparison between the log contents and this model change is claimed.
+Unrelated keylogger changes remain outside this commit.
+
+---
+
 ## [ed310d2] - 2026-12-31 15:20:45 IST
 
 - **Progression**: `9a3597a` --> `38d5c09` --> `ed310d2`

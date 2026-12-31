@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [96959a5] - 2026-12-31 15:49:14 IST
+
+- **Progression**: `4119876` --> `b33b827` --> `96959a5`
+- **Old Commit Hash**: `4119876`
+- **New Commit Hash**: `96959a5`
+- **Timestamp (IST)**: `2026-12-31 15:49:14 IST`
+- **Commit Message**: `feat(tasks): manage task petals`
+
+### Progression Summary
+Added project-specific task boards with forms to create and edit task titles, descriptions, and deadlines.
+Persisted task changes with the associated project and kept its progress totals synchronized.
+Added tests for task editing, persistence, project navigation, and older project records.
+
+### Keylogger Report
+The newest log is 2026-12-31__15-03-26.log in setup/keylogger/Windows/logs/ (4,855 bytes).
+Only its filename and size were checked; its contents were not read.
+No comparison between the log contents and this task-management change is claimed.
+Unrelated keylogger changes remain outside this commit.
+
+---
+
 ## [4119876] - 2026-12-31 15:43:38 IST
 
 - **Progression**: `1a6b14f` --> `bcf8d70` --> `4119876`
